@@ -11,7 +11,7 @@
 
 <br/><br/>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=0d1117)](https://linkedin.com/in/)&ensp;
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=0d1117)](https://www.linkedin.com/in/satyam-kumar-a9886532b/)&ensp;
 [![GitHub](https://img.shields.io/badge/GitHub-e6edf3?style=flat-square&logo=github&logoColor=0d1117&labelColor=0d1117)](https://github.com/Satyamkumar2610)&ensp;
 [![I‑ASCAP Live](https://img.shields.io/badge/I–ASCAP-Live-58A6FF?style=flat-square&logo=vercel&logoColor=white&labelColor=0d1117)](https://i-ascap.vercel.app)&ensp;
 [![MausamTrekk Live](https://img.shields.io/badge/MausamTrekk-Live-7c3aed?style=flat-square&logo=vercel&logoColor=white&labelColor=0d1117)](https://mausam-trekk.vercel.app)
@@ -19,7 +19,7 @@
 <br/>
 
 ```
-CS Undergraduate · Rishihood University, Haryana
+BTech CS (AI) · Newton School of Technology × Rishihood University · Open to SDE / Data Engineering internships
 ```
 
 </div>
@@ -68,13 +68,13 @@ If you're building something where **correctness is non-negotiable** — researc
 <br/>
 
 ### ◈ &ensp; [I-ASCAP](https://github.com/Satyamkumar2610/I-ASCAP) &ensp;—&ensp; Indian Agri-Spatial Comparative Analytics Platform
-###### `Live` [i-ascap.vercel.app](https://i-ascap.vercel.app) &ensp;·&ensp; `Stack` Next.js 14 · FastAPI · PostGIS · GeoPandas · Docker · Rasterstats
+###### `Live` [i-ascap.vercel.app](https://i-ascap.vercel.app) &ensp;·&ensp; `Stack` Next.js 15 · FastAPI · PostGIS · GeoPandas · Redis · Docker
 
 <br/>
 
 **The Problem**
 
-India has 800+ districts today. In 1966, it had far fewer. Every split, merger, and administrative renaming over six decades introduces a **topological discontinuity** that makes direct data comparison statistically invalid — yet most agricultural datasets ignore this entirely. Asking *"did yields improve in Telangana's carved-out districts after 2014?"* requires answering a harder prior question: *what do those districts' pre-2014 data even mean?*
+India went from 316 districts in 1951 to 742 by 2025. Every split, merger, and administrative renaming over six decades introduces a **topological discontinuity** that makes direct data comparison statistically invalid — yet most agricultural datasets ignore this entirely. Asking *"did yields improve in Telangana's carved-out districts after 2014?"* requires answering a harder prior question: *what do those districts' pre-2014 data even mean?*
 
 **The Architecture**
 
@@ -85,10 +85,10 @@ OpenData CSVs + Shapefiles
 DistrictHarmonizer  ←── topological lineage graph (splits, merges, renames)
         │                   areal interpolation + proportional apportioning
         ▼
-PostGIS + GeoPandas ──→ FastAPI ──→ Next.js 14 App Router
+PostGIS + GeoPandas ──→ FastAPI ──→ Next.js 15 App Router
         │
         ▼
-Rasterstats (climate raster overlays) + Mapbox GL JS (dynamic time slider)
+Climate correlation API + MapLibre GL JS (dynamic time slider)
 ```
 
 **The Engineering**
@@ -96,7 +96,8 @@ Rasterstats (climate raster overlays) + Mapbox GL JS (dynamic time slider)
 Built a custom `DistrictHarmonizer` class that models the complete ancestral lineage of every Indian district split — then apportions historical agricultural values proportionally to modern geometries. Each data point carries full **provenance metadata** (parent district, split year, apportioning method), making every visualised figure methodologically defensible rather than assumed.
 
 **Impact**
-- Valid 58-year time-series comparison across 800+ districts, with automatic boundary correction
+- Valid 50+ year time-series comparison across 928+ districts and 1M+ records, with automatic boundary correction
+- Production API: Redis + LRU caching, rate limiting, CI with Ruff, mypy and pytest
 - Lineage tracking: trace any district to its administrative ancestry (e.g. `Adilabad → Nirmal, Mancherial, Kumuram Bheem`)
 - One-command deployment: `docker-compose up --build` spins the entire stack (DB + API + Frontend)
 
@@ -106,7 +107,24 @@ Built a custom `DistrictHarmonizer` class that models the complete ancestral lin
 
 <br/>
 
-### ◈ &ensp; [Disaster Risk Mapping — India](https://github.com/Satyamkumar2610/Satyamcapstone)
+### ◈ &ensp; [District Evolution Pipeline](https://github.com/Satyamkumar2610/DistrictDataDashboard) &ensp;—&ensp; India's districts, 1951–2025
+###### `Stack` Python · GeoPandas · DuckDB-spatial · splink · pandera · DVC · GitHub Actions
+
+<br/>
+
+A reproducible pipeline that gives every Indian district a **stable identity, lineage and exact area crosswalk** across 9 boundary maps (Stanford 1951–2021, Survey of India 2025).
+
+- **804** canonical identities, **631** lineage edges, **1,358** measured territorial transfers, **609** reconciled administrative events
+- Probabilistic record linkage (Fellegi–Sunter via splink), limited to each predecessor's territorial footprint
+- 25 executable data contracts plus SQL invariants. CI rebuilds twice and checks that all 61 outputs are **byte-identical**.
+
+<br/>
+
+---
+
+<br/>
+
+### ◈ &ensp; Disaster Risk Mapping — India
 ###### `Stack` Python · GeoPandas · Folium · Pandas
 
 <br/>
@@ -126,9 +144,9 @@ Designed an interactive geospatial visualisation pipeline that cross-references 
 <br/>
 
 ### ◈ &ensp; [MausamTrekk](https://github.com/Satyamkumar2610/MausamTrekk)
-###### `Live` [mausam-trekk.vercel.app](https://mausam-trekk.vercel.app) &ensp;·&ensp; `Stack` Next.js · Firebase · JavaScript
+###### `Live` [mausam-trekk.vercel.app](https://mausam-trekk.vercel.app) &ensp;·&ensp; `Stack` Next.js 15 · React 19 · Firebase Auth · OpenWeatherMap · Gemini
 
-Weather-aware trekking route intelligence. Real-time meteorological integration for route planning decisions — built as a clean, deployed product.
+Weather companion for trekkers: live conditions and 5-day forecasts for any destination, user accounts, and a Gemini-powered help assistant. Built and deployed end-to-end.
 
 <br/>
 
@@ -228,17 +246,12 @@ The measurable output: systems that don't silently produce wrong answers.
   SECTION 05 · PROOF OF WORK
 ═══════════════════════════════════════════════════════════════════-->
 
-## `[ 05 ]` &ensp; Proof of Work
+## `[ 05 ]` &ensp; Languages
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Satyamkumar2610&show_icons=true&theme=github_dark&hide_border=true&border_radius=6&count_private=true&rank_icon=github&title_color=58A6FF&icon_color=7c3aed&text_color=8b949e&bg_color=0d1117" height="160"/>
-&ensp;
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Satyamkumar2610&theme=github_dark&hide_border=true&layout=compact&border_radius=6&langs_count=6&hide=html,css&title_color=58A6FF&text_color=8b949e&bg_color=0d1117" height="160"/>
 
-<br/><br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Satyamkumar2610&bg_color=0d1117&color=8b949e&line=58A6FF&point=7c3aed&area=true&area_color=1e2a45&hide_border=true&radius=6" width="92%"/>
 
 </div>
 
@@ -273,22 +286,22 @@ ACTIVE = {
   SECTION 07 · CALL TO ACTION
 ═══════════════════════════════════════════════════════════════════-->
 
-## `[ 07 ]` &ensp; Let's Work Together
+## `[ 07 ]` &ensp; Let's Talk
 
-I'm selectively open to:
+I'm looking for **Software Engineering, Data Engineering and ML internships** (Summer 2027), especially on teams that work with:
 
-- **Research Collaboration** — geospatial systems, civic data infrastructure, agricultural analytics
-- **Consulting / Contract** — data pipelines, spatial backend engineering, research-to-product builds
-- **Interesting Problems** — if it involves data that breaks over time, complex spatial relationships, or systems where correctness matters more than speed
+- **Data platforms & pipelines**: ETL, data quality, reproducible builds
+- **Geospatial & backend systems**: PostGIS, FastAPI, spatial APIs
+- **Applied ML**: from notebooks to deployed products
 
-> *I don't take on every project — but if the problem is non-trivial and the work is serious, let's talk.*
+> *I care most about systems that don't silently produce wrong answers, and I'm happy to walk through any project here in depth.*
 
 <br/>
 
 <div align="center">
 
-[![Email](https://img.shields.io/badge/Reach%20Out-0d1117?style=for-the-badge&logo=gmail&logoColor=58A6FF&label=&labelColor=1e2a45)](mailto:your@email.com)&ensp;
-[![LinkedIn](https://img.shields.io/badge/Connect-0d1117?style=for-the-badge&logo=linkedin&logoColor=58A6FF&label=&labelColor=1e2a45)](https://linkedin.com/in/)
+[![Email](https://img.shields.io/badge/Reach%20Out-0d1117?style=for-the-badge&logo=gmail&logoColor=58A6FF&label=&labelColor=1e2a45)](mailto:satyamkumarsingh2610@gmail.com)&ensp;
+[![LinkedIn](https://img.shields.io/badge/Connect-0d1117?style=for-the-badge&logo=linkedin&logoColor=58A6FF&label=&labelColor=1e2a45)](https://www.linkedin.com/in/satyam-kumar-a9886532b/)
 
 </div>
 
