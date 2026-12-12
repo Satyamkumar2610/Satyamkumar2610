@@ -68,7 +68,7 @@ Students discover projects, form teams and collaborate. It has skill-based recom
 
 ### Tech stack
 
-| | |
+| Area | Tools |
 |---|---|
 | **Languages** | Python · TypeScript · JavaScript · SQL |
 | **Data & geospatial** | PostgreSQL / PostGIS · DuckDB · GeoPandas · Shapely · Pandas · NumPy · DVC |
