@@ -19,7 +19,8 @@
 <br/>
 
 ```
-BTech CS (AI) · Newton School of Technology × Rishihood University · Open to SDE / Data Engineering internships
+BTech CS (AI) · Newton School of Technology × Rishihood University
+Open to SDE / Data Engineering internships · Summer 2027
 ```
 
 </div>
